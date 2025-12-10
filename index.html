@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Minecraft Калькулятор Стаков</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 20px; }
+.container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+label, input, button { display: block; margin: 10px 0; padding: 8px; width: 100%; }
+button { cursor: pointer; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+th { background: #eee; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Minecraft Калькулятор Стаков</h1>
+
+  <label for="amount">Введите количество:</label>
+  <input type="number" id="amount" value="30000000000">
+
+  <label for="stackSize">Сколько предметов в стаков:</label>
+  <input type="number" id="stackSize" value="64">
+
+  <button id="toggleBtn">Режим: Предметы → Стаков</button>
+
+  <div id="tableContainer"></div>
+</div>
+
+<script>
+let mode = "toStacks"; // Начальный режим
+
+const btn = document.getElementById("toggleBtn");
+btn.addEventListener("click", () => {
+    mode = mode === "toStacks" ? "toItems" : "toStacks";
+    btn.textContent = mode === "toStacks" ? "Режим: Предметы → Стаков" : "Режим: Стаков → Предметы";
+    calculate();
+});
+
+document.getElementById("amount").addEventListener("input", calculate);
+document.getElementById("stackSize").addEventListener("input", calculate);
+
+function calculate() {
+    const amount = parseInt(document.getElementById("amount").value);
+    const stackSize = parseInt(document.getElementById("stackSize").value);
+
+    if(stackSize <= 0) {
+        document.getElementById("tableContainer").innerHTML = "<p>Размер стаков должен быть больше 0</p>";
+        return;
+    }
+
+    let resultHTML = "<table><tr><th>Введённое количество</th><th>Результат</th></tr>";
+
+    if(mode === "toStacks") {
+        const fullStacks = Math.floor(amount / stackSize);
+        const remainder = amount % stackSize;
+        resultHTML += `<tr><td>${amount} предметов</td><td>${fullStacks} полных стаков) и ${remainder} предмет(ов)</td></tr>`;
+    } else {
+        const totalItems = amount * stackSize;
+        resultHTML += `<tr><td>${amount} стаков</td><td>${totalItems} предмет(ов)</td></tr>`;
+    }
+
+    resultHTML += "</table>";
+    document.getElementById("tableContainer").innerHTML = resultHTML;
+}
+
+// Начальный расчет
+calculate();
+</script>
+</body>
+</html>
